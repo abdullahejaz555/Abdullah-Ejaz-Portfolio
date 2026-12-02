@@ -1,9 +1,7 @@
-# Abdullah Ejaz — Portfolio V4
+# Abdullah Ejaz Portfolio V5
 
-Extract this ZIP and upload index.html, styles.css, script.js, scene.js and the assets folder to the root of your GitHub Pages repository. Replace matching files; preserve unrelated repository files. Pages source: main / (root).
+Upload index.html, styles.css, script.js, scene.js and the complete assets folder to the repository root. Replace matching files without deleting unrelated files. GitHub Pages should use main / (root).
 
-Native WebGL renders a metallic three-ring sculpture with perspective, surface lighting, reflections, pointer rotation and scroll rotation. No JavaScript library or CDN is required. Project cards have pointer-driven perspective tilt. All 40 original project URLs, filters, search and portrait are included.
+New portrait-led navy/teal layout, service cards, all 40 original project links with search and filtering, and a supporting native WebGL sculpture. Pause motion controls the sculpture and floating labels. Reduced motion is respected.
 
-Pause motion controls the sculpture. Reduced-motion preferences stop automatic sculpture rotation. WebGL-unavailable devices retain the page content without the sculpture. Google Fonts are optional; system fonts are used if unavailable.
-
-Validation: JavaScript syntax and local asset references checked. Browser rendering could not be verified in the build environment because its Chromium executable was unavailable. Destination websites are external and were not independently revalidated.
+JavaScript syntax, project count and local asset paths checked. Browser visual testing was unavailable in this environment. Project images are typographic artwork, not screenshots.
