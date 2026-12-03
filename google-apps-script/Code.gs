@@ -10,7 +10,7 @@
  */
 const CONFIG = {
   calendarId: 'primary',                          // your main Google Calendar
-  ownerEmail: 'abdullahejaz.tech2003@gmail.com',  // where new-booking alerts go
+  ownerEmail: 'abdullahejaz.tech2003@gmail.com',  // where new-booking alerts go (same account as the calendar)
   ownerName: 'Abdullah Ejaz',
   ownerTimeZone: 'Asia/Karachi',
   whatsapp: '923165252359',

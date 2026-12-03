@@ -7,7 +7,7 @@ What you get once connected:
 - Times you're busy in Google Calendar (including booked calls) disappear from the website automatically.
 
 ## 1. Create the script
-1. Sign in to the Google account whose calendar you want to use, and open https://script.google.com.
+1. Sign in to **abdullahejaz.tech2003@gmail.com** (the account whose calendar you want to use), and open https://script.google.com. If you have several Google accounts open, check the account picture in the top-right corner.
 2. Click **New project** and rename it to **Portfolio Booking**.
 3. Delete everything in `Code.gs` and paste in the contents of **Code.gs** from this folder.
 4. Check the `CONFIG` block at the top (your email, time zone, reminder hours).
