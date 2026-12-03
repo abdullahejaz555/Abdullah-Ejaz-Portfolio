@@ -578,3 +578,79 @@ h2 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;back
   .day{border-radius:10px;font-size:13px}
   .book-info{padding:26px}
 }
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.sync{margin-left:auto;display:flex;align-items:center;gap:7px}
+.sync:empty{display:none}
+.sync.live::before{content:'';width:7px;height:7px;border-radius:50%;background:#5ef2a0;box-shadow:0 0 0 0 rgba(94,242,160,.6);animation:pulse 2s infinite}
+.sync.live{color:#9ff2c6}
+.sync.wait::before{content:'';width:10px;height:10px;border-radius:50%;border:2px solid rgba(182,156,255,.3);border-top-color:var(--teal);animation:spinA .8s linear infinite}
+@keyframes spinA{to{transform:rotate(360deg)}}
+.btn.loading i{animation:spinA .8s linear infinite}
+.btn:disabled{opacity:.6;cursor:wait}
+
+/* ==========================================================================
+   V8 — bubble glass project cards
+   ========================================================================== */
+.projects{gap:64px 34px;padding-top:20px}
+.project.bubble{position:relative;display:block;isolation:isolate}
+@media (min-width:1101px){.projects>.bubble:nth-child(3n+2){margin-top:46px}}
+/* floating colour bubbles behind the glass */
+.bb{position:absolute;border-radius:50%;z-index:-1;pointer-events:none;animation:bubbleFloat 9s ease-in-out infinite;animation-delay:var(--d);transition:transform .8s var(--ease),opacity .6s}
+.bb1{width:150px;height:150px;left:-34px;top:-30px;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.55),var(--c1) 35%,transparent 72%);opacity:.55}
+.bb2{width:110px;height:110px;right:-26px;bottom:60px;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.5),var(--c2) 38%,transparent 72%);opacity:.45;animation-duration:11s}
+.bb3{width:46px;height:46px;right:22%;top:-22px;background:radial-gradient(circle at 32% 30%,#fff 0,var(--c1) 30%,transparent 75%);opacity:.7;animation-duration:7s}
+@keyframes bubbleFloat{0%,100%{translate:0 0}33%{translate:10px -14px}66%{translate:-8px 8px}}
+.bubble:hover .bb1{transform:scale(1.35) translate(-10px,-8px);opacity:.85}
+.bubble:hover .bb2{transform:scale(1.4) translate(10px,10px);opacity:.75}
+.bubble:hover .bb3{transform:translateY(-26px) scale(1.2)}
+.motion-paused .bb,.motion-paused .rise i{animation-play-state:paused}
+
+.bubble-card{position:relative;padding:12px;border-radius:34px;
+  background:linear-gradient(155deg,rgba(255,255,255,.10),rgba(255,255,255,.025) 40%,rgba(255,255,255,.05));
+  border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);
+  box-shadow:0 40px 80px -36px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.22),inset 0 -20px 40px -30px color-mix(in srgb,var(--c1) 60%,transparent);
+  transition:box-shadow .6s var(--ease),border-color .5s}
+.bubble-card::before{content:'';position:absolute;left:18%;right:18%;top:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);z-index:3}
+.bubble-card::after{content:'';position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;opacity:0;transition:opacity .5s;
+  background:conic-gradient(from var(--angle),transparent 0 45%,var(--c1) 65%,var(--c2) 80%,transparent 95%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spinAngle 4s linear infinite}
+.bubble:hover .bubble-card{border-color:transparent;box-shadow:0 60px 110px -40px rgba(0,0,0,.95),0 30px 90px -40px var(--c1),inset 0 1px 0 rgba(255,255,255,.3)}
+.bubble:hover .bubble-card::after{opacity:1}
+
+.bubble-shot{position:relative;aspect-ratio:16/11;border-radius:24px;overflow:hidden;background:linear-gradient(135deg,#1b1533,#0d0a16);transform:translateZ(30px);box-shadow:0 18px 40px -20px rgba(0,0,0,.8),inset 0 0 0 1px rgba(255,255,255,.06)}
+.bubble-shot::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.14),transparent 22%),linear-gradient(0deg,rgba(7,6,14,.55),transparent 35%)}
+.bubble-url,.bubble-tag{position:absolute;z-index:3;top:12px;display:flex;align-items:center;gap:7px;padding:7px 11px;border-radius:100px;font-size:10px;
+  background:rgba(12,9,22,.55);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#f1edff}
+.bubble-url{left:12px;font-family:var(--mono);max-width:62%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bubble-url i{width:7px;height:7px;flex:none;border-radius:50%;background:var(--c1);box-shadow:0 0 10px var(--c1)}
+.bubble-tag{right:12px;font-weight:700;letter-spacing:.04em;background:linear-gradient(100deg,var(--c1),var(--c2));color:#0b0718;border-color:transparent}
+/* bubbles rising inside the screenshot on hover */
+.rise{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.rise i{position:absolute;bottom:-30px;border-radius:50%;border:1px solid rgba(255,255,255,.7);background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.7),rgba(255,255,255,.05) 60%);opacity:0}
+.rise i:nth-child(1){left:12%;width:16px;height:16px}.rise i:nth-child(2){left:30%;width:9px;height:9px}.rise i:nth-child(3){left:55%;width:22px;height:22px}
+.rise i:nth-child(4){left:72%;width:12px;height:12px}.rise i:nth-child(5){left:86%;width:18px;height:18px}
+.bubble:hover .rise i{animation:rise 2.6s ease-in infinite}
+.bubble:hover .rise i:nth-child(2){animation-delay:.5s}.bubble:hover .rise i:nth-child(3){animation-delay:1.1s}
+.bubble:hover .rise i:nth-child(4){animation-delay:.25s}.bubble:hover .rise i:nth-child(5){animation-delay:1.6s}
+@keyframes rise{0%{opacity:0;transform:translate(0,0)}15%{opacity:.9}100%{opacity:0;transform:translate(14px,-260px) scale(1.2)}}
+.bubble .shot{transition:opacity .7s var(--ease),object-position 5s cubic-bezier(.45,0,.25,1),transform 1s var(--ease)}
+.bubble:hover .shot.loaded{object-position:50% 100%;transform:scale(1.07)}
+
+.bubble-body{display:flex;align-items:center;gap:14px;padding:18px 10px 10px 12px;transform:translateZ(20px)}
+.bubble-num{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-size:11px;color:#fff;
+  background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.35),color-mix(in srgb,var(--c1) 45%,transparent) 45%,color-mix(in srgb,var(--c2) 25%,transparent));border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 -6px 12px rgba(0,0,0,.25)}
+.bubble-title{flex:1;min-width:0}
+.bubble-title h3{font-family:var(--display);font-size:19px;font-weight:700;letter-spacing:-.03em;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .3s}
+.bubble-title p{font-size:12px;color:var(--muted);margin-top:3px}
+.bubble:hover .bubble-title h3{background:linear-gradient(100deg,#fff,var(--c1));-webkit-background-clip:text;background-clip:text;color:transparent}
+.bubble-go{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:17px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.04);
+  transition:transform .6s var(--ease),background .4s,color .4s,border-color .4s}
+.bubble:hover .bubble-go{transform:rotate(45deg) scale(1.08);background:linear-gradient(135deg,var(--c1),var(--c2));color:#0b0718;border-color:transparent;box-shadow:0 10px 30px -8px var(--c1)}
+.bubble .glare{border-radius:34px}
+@media (max-width:600px){
+  .projects{gap:44px}
+  .bb1{width:110px;height:110px;left:-16px}
+  .bb2{right:-10px}
+  .bubble-card{border-radius:28px;padding:10px}
+  .bubble-shot{border-radius:20px}
+}

@@ -1,9 +1,13 @@
-/* Booking calendar — no backend needed (works on GitHub Pages).
-   Visitors see your available slots converted to THEIR time zone, pick one,
-   and the request is sent to you on WhatsApp or by email. Edit CONFIG to change hours. */
+/* Booking calendar.
+   Visitors see your available slots converted to THEIR time zone and pick one.
+   • With `endpoint` set (see google-apps-script/SETUP.md) bookings go straight into your
+     Google Calendar with a Meet link, you get an email, and clients get confirmation + reminders.
+     Times that are busy in your Google Calendar are hidden automatically.
+   • With `endpoint` empty, the request is sent to you on WhatsApp or by email instead. */
 (() => {
 'use strict';
 const CONFIG = {
+  endpoint: '',                 // ← paste your Google Apps Script web app URL here (ends in /exec)
   hostUtcOffset: 5,             // Pakistan Standard Time (UTC+5, no daylight saving)
   hostLabel: 'PKT',
   workDays: [1, 2, 3, 4, 5, 6], // in your time zone: 0=Sun … 6=Sat
@@ -25,7 +29,7 @@ const root = $('#booker'); if (!root) return;
 const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'your time zone';
 $('#book-tz').textContent = tz.replace(/_/g, ' ');
 
-const state = { duration: 30, view: null, date: null, slot: null, topic: 'Website / Funnel', slots: new Map() };
+const state = { duration: 30, view: null, date: null, slot: null, topic: 'Website / Funnel', slots: new Map(), busy: [] };
 const pad = n => String(n).padStart(2, '0');
 const keyOf = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 const hm = s => s.split(':').map(Number);
@@ -45,6 +49,8 @@ function buildSlots() {
     for (let t = sh * 60 + sm; t + state.duration <= eh * 60 + em; t += CONFIG.step) {
       const ms = base + (t - off * 60) * 60e3;
       if (ms < now + CONFIG.minNoticeHours * 3600e3) continue;
+      const endMs = ms + state.duration * 60e3;
+      if (state.busy.some(b => ms < b[1] && endMs > b[0])) continue;
       const lh = new Date(ms).getHours();
       if (lh < CONFIG.visitorHours[0] || lh >= CONFIG.visitorHours[1]) continue;
       const key = keyOf(new Date(ms));
@@ -124,26 +130,94 @@ function go(n) {
 }
 $$('.book-back', root).forEach(b => b.addEventListener('click', () => go(+b.dataset.go)));
 
+/* ---------- live availability from Google Calendar */
+const sync = $('#cal-sync');
+function setSync(t, cls) { if (sync) { sync.textContent = t; sync.className = 'sync ' + (cls || ''); } }
+async function fetchBusy() {
+  if (!CONFIG.endpoint) return;
+  setSync('Checking live availability…', 'wait');
+  try {
+    const now = Date.now();
+    const r = await fetch(`${CONFIG.endpoint}?action=busy&from=${now}&to=${now + (CONFIG.daysAhead + 1) * 864e5}`);
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.error);
+    state.busy = j.busy || [];
+    buildSlots();
+    if (state.date && !state.slots.has(state.date)) state.date = null;
+    renderCal();
+    if (state.date) renderSlots();
+    setSync('Synced with Google Calendar', 'live');
+  } catch (e) { console.warn('Availability check failed', e); setSync(''); }
+}
+
 /* ---------- submit */
-let via = 'wa';
+const hasApi = !!CONFIG.endpoint;
+const btnMain = $('#book-form [data-via=wa]'), btnAlt = $('#book-form [data-via=mail]');
+if (hasApi) {
+  btnMain.dataset.via = 'api'; btnMain.querySelector('span').textContent = 'Confirm booking'; btnMain.querySelector('i').textContent = '→';
+  btnAlt.dataset.via = 'wa'; btnAlt.querySelector('span').textContent = 'Send on WhatsApp instead'; btnAlt.querySelector('i').textContent = '↗';
+}
+let via = hasApi ? 'api' : 'wa';
 $$('#book-form [type=submit]').forEach(b => b.addEventListener('click', () => { via = b.dataset.via; }));
-$('#book-form').addEventListener('submit', e => {
-  e.preventDefault();
-  const f = e.target, name = f.name.value.trim(), email = f.email.value.trim(), site = f.site.value.trim(), notes = f.notes.value.trim();
-  const err = $('#form-error');
-  if (!name) { err.textContent = 'Please add your name.'; f.name.focus(); return; }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = 'Please add a valid email address.'; f.email.focus(); return; }
-  err.textContent = '';
+
+function messageText(d) {
   const when = `${fmtDate(state.slot, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}, ${fmtTime(state.slot)} (${tz})`;
-  const details = [`Name: ${name}`, `Email: ${email}`, site && `Website: ${site}`, `Topic: ${state.topic}`, notes && `Notes: ${notes}`].filter(Boolean);
-  const text = [`Hi Abdullah, I'd like to book a ${state.duration}-min discovery call.`, '', `Date: ${when}`, `Pakistan time: ${hostTime(state.slot)}`, '', ...details].join('\n');
+  const details = [`Name: ${d.name}`, `Email: ${d.email}`, d.site && `Website: ${d.site}`, `Topic: ${state.topic}`, d.notes && `Notes: ${d.notes}`].filter(Boolean);
+  return { when, text: [`Hi Abdullah, I'd like to book a ${state.duration}-min discovery call.`, '', `Date: ${when}`, `Pakistan time: ${hostTime(state.slot)}`, '', ...details].join('\n') };
+}
+function gcalLink() {
+  const z = ms => new Date(ms).toISOString().replace(/[-:]|\.\d{3}/g, '');
+  return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(CONFIG.title)}&dates=${z(state.slot)}/${z(state.slot + state.duration * 60e3)}&details=${encodeURIComponent(`Topic: ${state.topic}\nWhatsApp: +${CONFIG.whatsapp}\nEmail: ${CONFIG.email}`)}`;
+}
+function showDone(d, api) {
+  const g = $('#gcal');
+  if (api) {
+    $('#done-title').textContent = "You're booked!";
+    $('#done-text').textContent = `${fmtDate(state.slot)} at ${fmtTime(state.slot)}. A calendar invite${api.meet ? ' with your Google Meet link' : ''} and a confirmation are on their way to ${d.email}. You'll get a reminder before the call.`;
+    if (api.meet) { g.href = api.meet; g.querySelector('span').textContent = 'Open Google Meet link'; g.querySelector('i').textContent = '↗'; g.hidden = false; }
+    else g.hidden = true;
+  } else {
+    $('#done-title').textContent = 'Request sent';
+    $('#done-text').textContent = `${fmtDate(state.slot)} at ${fmtTime(state.slot)}. I'll confirm and send the meeting link to ${d.email}.`;
+    g.href = gcalLink(); g.querySelector('span').textContent = 'Add to Google Calendar'; g.querySelector('i').textContent = '＋'; g.hidden = false;
+  }
+  go(4);
+}
+
+$('#book-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.target, err = $('#form-error');
+  const d = { name: f.name.value.trim(), email: f.email.value.trim(), site: f.site.value.trim(), notes: f.notes.value.trim(), company_hp: f.company_hp ? f.company_hp.value : '' };
+  if (!d.name) { err.textContent = 'Please add your name.'; f.name.focus(); return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) { err.textContent = 'Please add a valid email address.'; f.email.focus(); return; }
+  err.textContent = '';
+  const { when, text } = messageText(d);
+
+  if (via === 'api') {
+    btnMain.disabled = btnAlt.disabled = true; btnMain.classList.add('loading'); btnMain.querySelector('span').textContent = 'Booking…';
+    try {
+      // text/plain body = "simple request", so no CORS preflight is needed for Apps Script
+      const r = await fetch(CONFIG.endpoint, { method: 'POST', body: JSON.stringify({ ...d, topic: state.topic, start: state.slot, duration: state.duration, tz }) });
+      const j = await r.json();
+      if (j.ok) { showDone(d, j); return; }
+      const msg = {
+        taken: 'Sorry, someone just booked that time. Please pick another slot.',
+        time: 'That time is no longer available. Please pick another slot.',
+        limit: 'You already have a few bookings today. Please message me on WhatsApp instead.',
+        email: 'Please check your email address.', name: 'Please add your name.',
+      }[j.error] || 'Something went wrong. Please try again, or use WhatsApp instead.';
+      err.textContent = msg;
+      if (j.error === 'taken' || j.error === 'time') { await fetchBusy(); setTimeout(() => go(state.slots.has(state.date) ? 2 : 1), 1400); }
+    } catch (ex) {
+      err.textContent = "Couldn't reach the booking server. Please try again, or use WhatsApp instead.";
+    } finally {
+      btnMain.disabled = btnAlt.disabled = false; btnMain.classList.remove('loading'); btnMain.querySelector('span').textContent = 'Confirm booking';
+    }
+    return;
+  }
   if (via === 'wa') window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
   else location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(`Call request: ${when}`)}&body=${encodeURIComponent(text)}`;
-
-  const z = ms => new Date(ms).toISOString().replace(/[-:]|\.\d{3}/g, '');
-  $('#gcal').href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(CONFIG.title)}&dates=${z(state.slot)}/${z(state.slot + state.duration * 60e3)}&details=${encodeURIComponent(`Topic: ${state.topic}\nWhatsApp: +${CONFIG.whatsapp}\nEmail: ${CONFIG.email}`)}`;
-  $('#done-text').textContent = `${fmtDate(state.slot)} at ${fmtTime(state.slot)}. I'll confirm and send the meeting link to ${email}.`;
-  go(4);
+  showDone(d, null);
 });
 $('#book-again').addEventListener('click', () => { state.date = state.slot = null; $('#book-form').reset(); renderCal(); go(1); });
 
@@ -153,4 +227,5 @@ const firstKey = [...state.slots.keys()].sort()[0];
 const fd = firstKey ? new Date(firstKey + 'T12:00') : new Date();
 state.view = new Date(fd.getFullYear(), fd.getMonth(), 1);
 renderCal();
+fetchBusy();
 })();

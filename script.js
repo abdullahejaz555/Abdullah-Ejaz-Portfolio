@@ -93,23 +93,26 @@ let filter='All',query='';
 
 $$('[data-c]').forEach(s=>{const g=s.dataset.c;s.textContent=g==='All'?PROJECTS.length:PROJECTS.filter(p=>group(p)===g).length});
 
+const HUES={WordPress:['#7fe3ff','#5b8cff'],GHL:['#b69cff','#7c5cff'],Funnel:['#ff8fd0','#c45cff'],Other:['#ffc27a','#ff7aa8']};
 function cardHTML([name,cat,url]){
-  const n=PROJECTS.findIndex(p=>p[2]===url)+1, g=group([name,cat,url]);
-  return `<a class="project" href="${esc(url)}" target="_blank" rel="noopener" data-url="${esc(url)}" data-slug="${slug(name)}" data-cursor="view">
-    <div class="project-frame tilt" data-tilt="8">
-      <div class="frame-bar"><i></i><i></i><i></i><span>${esc(domain(url))}</span></div>
-      <div class="frame-screen">
+  const n=PROJECTS.findIndex(p=>p[2]===url)+1, g=group([name,cat,url]), [c1,c2]=HUES[g];
+  return `<a class="project bubble" href="${esc(url)}" target="_blank" rel="noopener" data-url="${esc(url)}" data-slug="${slug(name)}" data-cursor="view" style="--c1:${c1};--c2:${c2};--d:${(n%5)*-1.3}s">
+    <span class="bb bb1"></span><span class="bb bb2"></span><span class="bb bb3"></span>
+    <div class="bubble-card tilt" data-tilt="9">
+      <div class="bubble-shot">
         <div class="shot-skeleton"></div>
         <img class="shot" alt="Homepage of ${esc(name)}" decoding="async">
         <div class="shot-fallback">${esc(name)}</div>
-        <div class="frame-overlay"><span>Visit live site ↗</span></div>
+        <span class="bubble-url"><i></i>${esc(domain(url))}</span>
+        <span class="bubble-tag">${GROUP_LABEL[g]}</span>
+        <span class="rise"><i></i><i></i><i></i><i></i><i></i></span>
       </div>
-      <span class="project-num">${String(n).padStart(2,'0')}</span>
+      <div class="bubble-body">
+        <span class="bubble-num">${String(n).padStart(2,'0')}</span>
+        <div class="bubble-title"><h3>${esc(name)}</h3><p>${esc(cat)}</p></div>
+        <span class="bubble-go" aria-hidden="true">↗</span>
+      </div>
       <div class="glare"></div>
-    </div>
-    <div class="project-meta">
-      <div><h3>${esc(name)}</h3><p>${esc(cat)}</p></div>
-      <span class="project-tag" data-g="${g}">${GROUP_LABEL[g]}</span>
     </div>
   </a>`;
 }

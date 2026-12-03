@@ -1,4 +1,4 @@
-# Abdullah Ejaz Portfolio V7
+# Abdullah Ejaz Portfolio V8
 
 Upload index.html, styles.css, script.js, scene.js and the tools folder to the repository root.
 Keep your existing assets folder (assets/abdullah-ejaz.png is still used). GitHub Pages: main / (root).
@@ -34,3 +34,11 @@ Then commit the new assets/shots folder (images + manifest.json). The site uses 
   "Add to Google Calendar" button. No backend needed, so it works on GitHub Pages.
 - Change your hours, working days and notice period in the CONFIG block at the top of booking.js.
 - Bookings are requests: confirm each one and send the meeting link yourself.
+
+## V8 — Google Calendar, email alerts, reminders, bubble cards
+- google-apps-script/: a free backend that runs in your Google account. Follow google-apps-script/SETUP.md,
+  then paste the web app URL into `endpoint` at the top of booking.js. Once connected:
+  bookings go into Google Calendar with a Meet link, you get an email, clients get a confirmation
+  plus reminders 24 h and 1 h before, and your busy times disappear from the site.
+- Until `endpoint` is set, the calendar keeps working through WhatsApp and email as before.
+- Project cards redesigned as floating glass "bubble" cards.
