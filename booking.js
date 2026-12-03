@@ -7,7 +7,7 @@
 (() => {
 'use strict';
 const CONFIG = {
-  endpoint: '',                 // ← paste your Google Apps Script web app URL here (ends in /exec)
+  endpoint: 'https://script.google.com/macros/s/AKfycbwkgnJoaR9PsL2l8keSI6kDL61ij77BXyAv4wcU5orNLT0fpmcRywuSEXNw4qOxWm0_/exec',                 // ← paste your Google Apps Script web app URL here (ends in /exec)
   hostUtcOffset: 5,             // Pakistan Standard Time (UTC+5, no daylight saving)
   hostLabel: 'PKT',
   workDays: [1, 2, 3, 4, 5, 6], // in your time zone: 0=Sun … 6=Sat
