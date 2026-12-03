@@ -4,93 +4,364 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Abdullah Ejaz builds conversion-focused websites, funnels, CRM automation and accurate tracking systems.">
+  <meta name="theme-color" content="#07060e">
   <title>Abdullah Ejaz — Full-Stack Marketing Systems</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://s0.wp.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=8">
+  <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-  <div class="noise"></div><div class="progress" id="progress"></div>
-  <div class="cursor-dot"></div><div class="cursor-ring"></div>
-  <nav class="nav">
-    <a class="brand" href="#top"><span>AE</span><b>ABDULLAH<br>EJAZ</b></a>
-    <button class="menu-toggle" aria-expanded="false" aria-controls="nav-links">Menu +</button><div class="nav-links" id="nav-links"><a href="#about">About</a><a href="#services">Expertise</a><a href="#work">Work</a><a href="#experience">Experience</a></div>
-    <a class="pill magnetic" href="#contact">Start a project <i>↗</i></a>
+  <!-- Preloader -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-inner">
+      <span class="loader-mark">AE</span>
+      <span class="loader-count" id="loader-count">00</span>
+    </div>
+    <div class="loader-bar"><i id="loader-bar"></i></div>
+  </div>
+
+  <!-- Fixed 3D background -->
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+  <canvas id="webgl" aria-hidden="true"></canvas>
+  <div class="spotlight" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="progress" id="progress"></div>
+  <div class="cursor" aria-hidden="true"><span class="cursor-dot"></span><span class="cursor-ring"><em>View</em></span></div>
+
+  <nav class="nav" id="nav">
+    <a class="brand" href="#top"><span>AE</span><b>Abdullah<br>Ejaz</b></a>
+    <div class="nav-links" id="nav-links">
+      <a href="#about"><i>01</i>About</a>
+      <a href="#services"><i>02</i>Expertise</a>
+      <a href="#work"><i>03</i>Work</a>
+      <a href="#experience"><i>04</i>Experience</a>
+      <a href="#book"><i>05</i>Book</a>
+    </div>
+    <div class="nav-right">
+      <button id="motion" class="motion-btn" type="button" aria-pressed="false"><span class="eq"><i></i><i></i><i></i></span><b>Motion on</b></button>
+      <a class="pill magnetic" href="#book"><span>Book a call</span><i>↗</i></a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><em class="sr">Menu</em></button>
+    </div>
   </nav>
 
   <main>
+    <!-- HERO -->
     <section class="hero" id="top">
-<div class="hero-copy"><p class="kicker">ABDULLAH EJAZ · WEB DEVELOPER & AUTOMATION EXPERT</p>
-<h1>Better websites.<br>Smarter systems.<br><em>Connected growth.</em></h1>
-<p class="hero-description">I build websites, sales funnels, automation and tracking systems that connect your marketing to the way your business works.</p>
-<div class="hero-actions"><a class="primary" href="#work">Explore my work <span>↗</span></a><a class="secondary" href="#contact">Let's talk <span>→</span></a></div>
-<div class="hero-proof"><div><strong>40</strong><span>Websites & funnels</span></div><div><strong>10+</strong><span>Platforms connected</span></div><div><strong>Worldwide</strong><span>Remote collaboration</span></div></div>
-</div>
-<div class="portrait-stage"><div class="stage-grid"></div><div class="sculpture"><canvas id="hero3d" aria-hidden="true"></canvas></div><img class="hero-portrait" src="assets/abdullah-ejaz.png" alt="Abdullah Ejaz in a navy suit"><div class="portrait-caption"><span class="status-dot"></span><div><b>Abdullah Ejaz</b><span>Developer. Builder. Problem solver.</span></div><button id="motion" type="button">Pause motion</button></div><div class="floating-label label-one">&lt;/&gt; Development</div><div class="floating-label label-two">↗ Automation & tracking</div></div>
-</section><div class="platform-strip"><span>BUILT ACROSS YOUR STACK</span><b>GoHighLevel</b><b>WordPress</b><b>ClickFunnels</b><b>HubSpot</b><b>GA4 / GTM</b><b>n8n / Zapier</b></div>
-    <section class="manifesto" id="about">
-      <div class="section-no">01 / ABOUT ME</div>
-      <div class="manifesto-grid">
-        <div class="about-person">      <div class="hero-image" data-depth=".08">
-        <div class="portrait-orbit"></div>
-        <img src="assets/abdullah-ejaz.png" alt="Abdullah Ejaz">
-        <div class="image-label"><span>Based in Pakistan</span><b>Working worldwide</b></div>
+      <div class="hero-copy">
+        <p class="kicker"><span class="live-dot"></span>Available for new projects · 2026</p>
+        <h1 class="hero-title">
+          <span class="line"><span class="word">Better</span> <span class="word">websites.</span></span>
+          <span class="line"><span class="word">Smarter</span> <span class="word">systems.</span></span>
+          <span class="line"><span class="word grad">Connected</span> <span class="word grad">growth.</span></span>
+        </h1>
+        <p class="hero-description" data-fade>I build websites, sales funnels, automation and tracking systems that connect your marketing to the way your business works.</p>
+        <div class="hero-actions" data-fade>
+          <a class="btn btn-primary magnetic" href="#work"><span>Explore my work</span><i>↗</i></a>
+          <a class="btn btn-ghost magnetic" href="#book"><span>Book a free call</span><i>→</i></a>
+        </div>
+        <div class="hero-proof" data-fade>
+          <div><strong>40</strong><span>Websites &amp; funnels</span></div>
+          <div><strong>10+</strong><span>Platforms connected</span></div>
+          <div><strong>24/7</strong><span>Worldwide, remote</span></div>
+        </div>
       </div>
-<p>Abdullah Ejaz<br><span>Web development · Automation · Tracking</span></p></div>
-        <h2 class="split">One developer.<br><em>A connected approach.</em></h2>
-        <p class="statement reveal">From the first landing page to the CRM workflow behind it, I bring development, automation and measurement together. My focus is practical: clear user journeys, reliable integrations and systems your team can use.</p>
+
+      <div class="hero-visual" id="hero-visual">
+        <div class="portrait-card tilt glow-border" data-tilt="6">
+          <div class="portrait-glow"></div>
+          <div class="portrait-rings"><i></i><i></i><i></i></div>
+          <img class="hero-portrait" src="assets/abdullah-ejaz.png" alt="Abdullah Ejaz in a navy suit">
+          <div class="portrait-caption">
+            <span class="live-dot"></span>
+            <div><b>Abdullah Ejaz</b><span>Developer · Builder · Problem solver</span></div>
+          </div>
+        </div>
+        <div class="chip chip-1" data-depth="0.6"><i>&lt;/&gt;</i>Development</div>
+        <div class="chip chip-2" data-depth="1"><i>⚡</i>Automation</div>
+        <div class="chip chip-3" data-depth="0.8"><i>◎</i>Tracking &amp; CAPI</div>
       </div>
-      
+
+      <a class="scroll-cue" href="#about" aria-label="Scroll to about"><span></span>Scroll</a>
     </section>
 
-    <section class="expertise" id="services">
-      <header class="section-head"><div><span>02</span><p>WHAT I DO</p></div><h2 class="split">Expertise that works<br><em>better together.</em></h2></header>
-      <div class="service-list">
-        <article class="service"><span>01</span><h3>High-converting<br>web experiences</h3><p>Custom WordPress, GoHighLevel and ClickFunnels builds designed around real offers—not templates.</p><b>Web design / Development / Funnels</b><i>↗</i></article>
-        <article class="service"><span>02</span><h3>Automation that<br>runs the business</h3><p>Lead nurture, booking, onboarding and internal workflows across GHL, HubSpot, n8n, Make and Zapier.</p><b>CRM / Workflows / Integrations</b><i>↗</i></article>
-        <article class="service"><span>03</span><h3>Tracking you can<br>actually trust</h3><p>GA4, server-side GTM, Meta CAPI and attribution systems that connect campaigns to revenue.</p><b>Analytics / CAPI / Attribution</b><i>↗</i></article>
-        <article class="service"><span>04</span><h3>Platform migrations<br>without the chaos</h3><p>Complete HubSpot-to-GHL migrations with fields, pipelines, history, assets and operating logic rebuilt.</p><b>Architecture / Migration / QA</b><i>↗</i></article>
+    <!-- MARQUEE -->
+    <div class="marquee" aria-label="Platforms I build with">
+      <div class="marquee-track">
+        <span>GoHighLevel</span><b>✦</b><span>WordPress</span><b>✦</b><span>ClickFunnels</span><b>✦</b><span>HubSpot</span><b>✦</b><span>GA4 / GTM</span><b>✦</b><span>Meta CAPI</span><b>✦</b><span>n8n</span><b>✦</b><span>Zapier</span><b>✦</b><span>Make</span><b>✦</b><span>Shopify</span><b>✦</b>
       </div>
-    </section>
+    </div>
 
-    <section class="work" id="work">
-      <header class="section-head light"><div><span>03</span><p>SELECTED WORK</p></div><h2 class="split">A portfolio of<br><em>real businesses.</em></h2></header>
-      <p class="work-intro">Explore all 40 websites and funnels from my portfolio. Filter by platform or search by business name.</p>
-<div class="work-tools"><div class="filters" role="group" aria-label="Filter projects"><button class="active" data-filter="All" aria-pressed="true">All projects</button><button data-filter="WordPress" aria-pressed="false">WordPress</button><button data-filter="GHL" aria-pressed="false">GoHighLevel</button><button data-filter="Funnel" aria-pressed="false">Funnels</button><button data-filter="Other" aria-pressed="false">Other websites</button></div><label class="search-label">Search projects<input id="project-search" type="search" placeholder="Search by name or category"></label></div><p id="project-count" role="status" aria-live="polite"></p><div class="projects" id="projects"></div>
-      
-    </section>
-
-    <section class="numbers">
-      <div><b data-count="100">100</b><span>+</span><p>Funnels, sites & systems</p></div>
-      <div><b data-count="10">0</b><span>+</span><p>Platforms mastered</p></div>
-      <div><b data-count="40">40</b><span></span><p>Projects to explore</p></div>
-      <div><b>01</b><span></span><p>Connected system</p></div>
-    </section>
-
-    <section class="experience" id="experience">
-      <div class="section-no">04 / WHERE I'VE BEEN</div>
-      <div class="experience-grid">
-        <h2 class="split">Technical depth.<br><em>End-to-end thinking.</em></h2>
-        <div class="timeline">
-          <article><time>NOW</time><div><h3>Full-Stack Developer & Automation Engineer</h3><p>Building conversion systems for agencies, coaches, SaaS brands and service businesses across the US, Canada and UK.</p><span>WordPress · GHL · Tracking · Automation</span></div></article>
-          <article><time>CORE</time><div><h3>CRM Migration & Systems Specialist</h3><p>Translating business logic between platforms while preserving the data, workflows and processes teams depend on.</p><span>HubSpot · GoHighLevel · n8n · BigQuery</span></div></article>
-          <article><time>ONGOING</time><div><h3>Analytics & Conversion Infrastructure</h3><p>Implementing accurate measurement across browsers, servers, advertising platforms, CRMs and data warehouses.</p><span>GA4 · GTM · Meta CAPI · Looker Studio</span></div></article>
+    <!-- ABOUT -->
+    <section class="about" id="about">
+      <div class="section-label"><span>01</span>About me</div>
+      <div class="about-grid">
+        <div class="about-card tilt" data-tilt="8">
+          <img src="assets/abdullah-ejaz.png" alt="Abdullah Ejaz" loading="lazy">
+          <div class="about-card-meta">
+            <span>Based in Pakistan</span>
+            <b>Working worldwide</b>
+          </div>
+          <div class="glare"></div>
+        </div>
+        <div class="about-copy">
+          <h2 class="reveal-title">One developer.<br><em>A connected approach.</em></h2>
+          <p class="statement" data-words>From the first landing page to the CRM workflow behind it, I bring development, automation and measurement together. My focus is practical: clear user journeys, reliable integrations and systems your team can actually use.</p>
+          <div class="about-tags" data-fade>
+            <span>Web development</span><span>Funnels</span><span>CRM automation</span><span>Server-side tracking</span><span>Migrations</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="contact" id="contact">
-      <div class="contact-orbit" aria-hidden="true"></div>
-      <p class="kicker">HAVE A PROJECT IN MIND?</p>
-      <h2 class="split">Let’s build your<br><em>next chapter.</em></h2>
-      <div class="contact-row">
-        <p>Tell me what you are building and where it is getting stuck. I usually respond within a few hours.</p>
-        <div><a class="contact-button magnetic" target="_blank" rel="noopener" href="https://wa.me/923165252359?text=Hi%20Abdullah%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project.">Start on WhatsApp <span>↗</span></a><a href="mailto:abdullahejaz.tech2003@gmail.com">abdullahejaz.tech2003@gmail.com</a></div>
+    <!-- SERVICES -->
+    <section class="services" id="services">
+      <header class="section-head">
+        <div class="section-label"><span>02</span>What I do</div>
+        <h2 class="reveal-title">Expertise that works<br><em>better together.</em></h2>
+      </header>
+      <div class="service-stack">
+        <article class="service" style="--hue:#b69cff">
+          <div class="service-body">
+            <span class="service-no">01 / 04</span>
+            <h3>High-converting web experiences</h3>
+            <p>Custom WordPress, GoHighLevel and ClickFunnels builds designed around real offers, not templates.</p>
+            <ul><li>Web design</li><li>Development</li><li>Funnels</li></ul>
+          </div>
+          <div class="service-art" aria-hidden="true">
+            <div class="art-orb"></div><div class="art-ring"></div><div class="art-ring r2"></div>
+            <div class="art-ui"><i></i><i></i><i></i><b></b><b></b><em></em></div>
+          </div>
+        </article>
+        <article class="service" style="--hue:#7fd8ff">
+          <div class="service-body">
+            <span class="service-no">02 / 04</span>
+            <h3>Automation that runs the business</h3>
+            <p>Lead nurture, booking, onboarding and internal workflows across GHL, HubSpot, n8n, Make and Zapier.</p>
+            <ul><li>CRM</li><li>Workflows</li><li>Integrations</li></ul>
+          </div>
+          <div class="service-art" aria-hidden="true">
+            <div class="art-orb"></div><div class="art-ring"></div><div class="art-ring r2"></div>
+            <div class="art-flow"><span>Lead</span><i></i><span>Nurture</span><i></i><span>Booked</span></div>
+          </div>
+        </article>
+        <article class="service" style="--hue:#ff8fd0">
+          <div class="service-body">
+            <span class="service-no">03 / 04</span>
+            <h3>Tracking you can actually trust</h3>
+            <p>GA4, server-side GTM, Meta CAPI and attribution systems that connect campaigns to revenue.</p>
+            <ul><li>Analytics</li><li>CAPI</li><li>Attribution</li></ul>
+          </div>
+          <div class="service-art" aria-hidden="true">
+            <div class="art-orb"></div><div class="art-ring"></div><div class="art-ring r2"></div>
+            <div class="art-bars"><i style="--h:38%"></i><i style="--h:56%"></i><i style="--h:44%"></i><i style="--h:72%"></i><i style="--h:64%"></i><i style="--h:90%"></i></div>
+          </div>
+        </article>
+        <article class="service" style="--hue:#ffc27a">
+          <div class="service-body">
+            <span class="service-no">04 / 04</span>
+            <h3>Platform migrations without the chaos</h3>
+            <p>Complete HubSpot-to-GHL migrations with fields, pipelines, history, assets and operating logic rebuilt.</p>
+            <ul><li>Architecture</li><li>Migration</li><li>QA</li></ul>
+          </div>
+          <div class="service-art" aria-hidden="true">
+            <div class="art-orb"></div><div class="art-ring"></div><div class="art-ring r2"></div>
+            <div class="art-migrate"><span>HubSpot</span><i>→</i><span>GHL</span></div>
+          </div>
+        </article>
       </div>
-      <footer><span>© 2026 Abdullah Ejaz</span><span>Rawalpindi, Pakistan · Worldwide</span><a href="#top">Back to top ↑</a></footer>
+    </section>
+
+    <!-- FEATURED (pinned horizontal 3D showcase) -->
+    <section class="showcase" id="work">
+      <div class="showcase-pin">
+        <header class="showcase-head">
+          <div class="section-label"><span>03</span>Featured work</div>
+          <h2 class="reveal-title">A portfolio of<br><em>real businesses.</em></h2>
+          <p class="showcase-hint">Scroll to explore <i>→</i></p>
+        </header>
+        <div class="showcase-track" id="showcase-track"></div>
+        <div class="showcase-progress"><i id="showcase-bar"></i></div>
+      </div>
+    </section>
+
+    <!-- ALL WORK -->
+    <section class="work" id="all-work">
+      <header class="section-head">
+        <div class="section-label"><span>✦</span>All projects</div>
+        <h2 class="reveal-title">Forty live sites.<br><em>Explore them all.</em></h2>
+      </header>
+      <div class="work-tools">
+        <div class="filters" role="group" aria-label="Filter projects">
+          <button class="active" data-filter="All" aria-pressed="true">All <sup data-c="All"></sup></button>
+          <button data-filter="WordPress" aria-pressed="false">WordPress <sup data-c="WordPress"></sup></button>
+          <button data-filter="GHL" aria-pressed="false">GoHighLevel <sup data-c="GHL"></sup></button>
+          <button data-filter="Funnel" aria-pressed="false">Funnels <sup data-c="Funnel"></sup></button>
+          <button data-filter="Other" aria-pressed="false">Other <sup data-c="Other"></sup></button>
+        </div>
+        <label class="search"><span class="sr">Search projects</span><i>⌕</i><input id="project-search" type="search" placeholder="Search projects…" autocomplete="off"></label>
+      </div>
+      <p id="project-count" class="project-count" role="status" aria-live="polite"></p>
+      <div class="projects" id="projects"></div>
+    </section>
+
+    <!-- NUMBERS -->
+    <section class="numbers">
+      <div><b data-count="100">100</b><span>+</span><p>Funnels, sites &amp; systems</p></div>
+      <div><b data-count="10">10</b><span>+</span><p>Platforms mastered</p></div>
+      <div><b data-count="40">40</b><span></span><p>Live projects to explore</p></div>
+      <div><b data-count="1">1</b><span></span><p>Connected system</p></div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="experience" id="experience">
+      <header class="section-head">
+        <div class="section-label"><span>04</span>Where I've been</div>
+        <h2 class="reveal-title">Technical depth.<br><em>End-to-end thinking.</em></h2>
+      </header>
+      <div class="timeline" id="timeline">
+        <div class="timeline-line"><i id="timeline-fill"></i></div>
+        <article>
+          <time>NOW</time>
+          <div class="tl-card tilt" data-tilt="4">
+            <h3>Full-Stack Developer &amp; Automation Engineer</h3>
+            <p>Building conversion systems for agencies, coaches, SaaS brands and service businesses across the US, Canada and UK.</p>
+            <span>WordPress · GHL · Tracking · Automation</span>
+          </div>
+        </article>
+        <article>
+          <time>CORE</time>
+          <div class="tl-card tilt" data-tilt="4">
+            <h3>CRM Migration &amp; Systems Specialist</h3>
+            <p>Translating business logic between platforms while preserving the data, workflows and processes teams depend on.</p>
+            <span>HubSpot · GoHighLevel · n8n · BigQuery</span>
+          </div>
+        </article>
+        <article>
+          <time>ONGOING</time>
+          <div class="tl-card tilt" data-tilt="4">
+            <h3>Analytics &amp; Conversion Infrastructure</h3>
+            <p>Implementing accurate measurement across browsers, servers, advertising platforms, CRMs and data warehouses.</p>
+            <span>GA4 · GTM · Meta CAPI · Looker Studio</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- BOOKING -->
+    <section class="book" id="book">
+      <header class="section-head">
+        <div class="section-label"><span>05</span>Book a call</div>
+        <h2 class="reveal-title">Pick a time.<br><em>Let's map your system.</em></h2>
+      </header>
+      <div class="book-grid">
+        <aside class="book-info">
+          <div class="host">
+            <img src="assets/abdullah-ejaz.png" alt="" loading="lazy">
+            <div><b>Abdullah Ejaz</b><span>Web, automation &amp; tracking</span></div>
+          </div>
+          <h3>Free discovery call</h3>
+          <ul class="book-facts">
+            <li><i>◷</i><span id="book-duration">30 minutes</span></li>
+            <li><i>▣</i>Google Meet, Zoom or WhatsApp</li>
+            <li><i>◎</i><span>Times shown in <b id="book-tz">your time zone</b></span></li>
+          </ul>
+          <p>Bring your website, funnel or tracking problem. You'll leave with a clear plan, a rough timeline and the platforms I'd recommend, whether or not we work together.</p>
+          <div class="book-orbit" aria-hidden="true">
+            <div class="cube"><i>WP</i><i>GHL</i><i>GA4</i><i>CAPI</i><i>n8n</i><i>GTM</i></div>
+          </div>
+        </aside>
+
+        <div class="booker glow-border" id="booker">
+          <ol class="book-steps" aria-hidden="true"><li class="on"><span>1</span>Date</li><li><span>2</span>Time</li><li><span>3</span>Details</li></ol>
+          <div class="book-stage">
+            <!-- STEP 1 -->
+            <div class="book-panel is-active" data-step="1">
+              <div class="cal-head">
+                <h4 id="cal-title">Month</h4>
+                <div><button type="button" class="cal-nav" id="cal-prev" aria-label="Previous month">‹</button><button type="button" class="cal-nav" id="cal-next" aria-label="Next month">›</button></div>
+              </div>
+              <div class="cal-week"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+              <div class="cal-grid" id="cal-grid" role="grid" aria-label="Choose a date"></div>
+              <div class="cal-legend"><span><i class="dot-a"></i>Available</span><span><i class="dot-s"></i>Selected</span></div>
+            </div>
+            <!-- STEP 2 -->
+            <div class="book-panel" data-step="2">
+              <button type="button" class="book-back" data-go="1">← Change date</button>
+              <h4 id="slot-title">Available times</h4>
+              <div class="type-row" role="radiogroup" aria-label="Call length">
+                <button type="button" class="type on" data-min="30" aria-pressed="true">30 min</button>
+                <button type="button" class="type" data-min="60" aria-pressed="false">60 min</button>
+              </div>
+              <div class="slots" id="slots"></div>
+            </div>
+            <!-- STEP 3 -->
+            <div class="book-panel" data-step="3">
+              <button type="button" class="book-back" data-go="2">← Change time</button>
+              <div class="picked" id="picked"></div>
+              <form id="book-form" novalidate>
+                <div class="field"><input id="bf-name" name="name" required placeholder=" " autocomplete="name"><label for="bf-name">Your name</label></div>
+                <div class="field"><input id="bf-email" name="email" type="email" required placeholder=" " autocomplete="email"><label for="bf-email">Email</label></div>
+                <div class="field"><input id="bf-site" name="site" placeholder=" " autocomplete="url"><label for="bf-site">Website or company (optional)</label></div>
+                <div class="topics" role="group" aria-label="Topic">
+                  <button type="button" class="topic on" aria-pressed="true">Website / Funnel</button><button type="button" class="topic" aria-pressed="false">Automation</button><button type="button" class="topic" aria-pressed="false">Tracking</button><button type="button" class="topic" aria-pressed="false">Migration</button>
+                </div>
+                <div class="field"><textarea id="bf-notes" name="notes" rows="3" placeholder=" "></textarea><label for="bf-notes">What should we cover? (optional)</label></div>
+                <p class="form-error" id="form-error" role="alert"></p>
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary" data-via="wa"><span>Confirm on WhatsApp</span><i>↗</i></button>
+                  <button type="submit" class="btn btn-ghost" data-via="mail"><span>Send by email</span><i>✉</i></button>
+                </div>
+              </form>
+            </div>
+            <!-- DONE -->
+            <div class="book-panel" data-step="4">
+              <div class="done">
+                <div class="done-badge"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg></div>
+                <h4>Request sent</h4>
+                <p id="done-text">I'll confirm your slot shortly.</p>
+                <div class="form-actions center">
+                  <a class="btn btn-primary" id="gcal" target="_blank" rel="noopener"><span>Add to Google Calendar</span><i>＋</i></a>
+                  <button type="button" class="btn btn-ghost" id="book-again"><span>Book another</span><i>↺</i></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+      <div class="contact-marquee" aria-hidden="true"><div><span>Let's build</span><b>✦</b><span>Let's build</span><b>✦</b><span>Let's build</span><b>✦</b><span>Let's build</span><b>✦</b></div></div>
+      <div class="contact-inner">
+        <p class="kicker"><span class="live-dot"></span>Have a project in mind?</p>
+        <h2 class="reveal-title big">Let’s build your<br><em>next chapter.</em></h2>
+        <div class="contact-row">
+          <p data-fade>Tell me what you are building and where it is getting stuck. I usually respond within a few hours.</p>
+          <div class="contact-actions" data-fade>
+            <a class="btn btn-primary btn-xl magnetic" target="_blank" rel="noopener" href="https://wa.me/923165252359?text=Hi%20Abdullah%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project."><span>Start on WhatsApp</span><i>↗</i></a>
+            <a class="mail-link" href="mailto:abdullahejaz.tech2003@gmail.com">abdullahejaz.tech2003@gmail.com</a>
+          </div>
+        </div>
+      </div>
+      <div class="giant" aria-hidden="true"><span>ABDULLAH</span><span>EJAZ</span></div>
+      <footer>
+        <span>© 2026 Abdullah Ejaz</span>
+        <span>Rawalpindi, Pakistan · Worldwide</span>
+        <a href="#top">Back to top ↑</a>
+      </footer>
     </section>
   </main>
-  <script src="script.js?v=5"></script><script src="scene.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js" defer></script>
+  <script src="script.js?v=8" defer></script>
+  <script src="booking.js?v=8" defer></script>
+  <script type="module" src="scene.js?v=8"></script>
 </body>
 </html>
